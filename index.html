@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>燕云分级地图文案 · 界碑与博物志</title>
+  <link rel="stylesheet" href="styles.css?v=20261207b" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal">燕</div>
+      <div>
+        <h1>燕云分级地图文案</h1>
+        <p>大地图 · 区域 · 分区 · 界碑 · 层级可切 4 / 3 / 2 级</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="tab active" data-tab="map">地图文案</button>
+      <button class="tab" data-tab="books">博物志 · 山川</button>
+      <div class="level-switch" id="level-switch" title="全局层级：所有没单独设置的地图都按这个层级显示；每张地图页里还能单独改">
+        <span class="ls-label">层级</span>
+        <button type="button" data-global="4" class="on" title="地图 → 区域 → 分区 → 界碑">4 级</button>
+        <button type="button" data-global="3" title="合并区域层：地图 → 分区 → 界碑">3 级</button>
+        <button type="button" data-global="2" title="合并区域与分区：地图 → 界碑">2 级</button>
+      </div>
+      <button class="plain-btn" id="export-btn" title="把本机的编辑、删除、层级与博物志挂载调整导出成 JSON，便于写回 data.js">导出改动</button>
+      <button class="plain-btn" id="reset-btn" title="清除本地编辑与删除记录">恢复默认</button>
+      <a class="source-link" href="https://yy16s.huijiwiki.com/wiki/界碑" target="_blank" rel="noopener">数据来源：灰机wiki ↗</a>
+    </div>
+  </header>
+
+  <div class="statbar" id="statbar"></div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="search" autocomplete="off" placeholder="搜索界碑、分区、地理志、游记…" />
+        <button id="clear-search" class="clear-search" title="清空搜索" aria-label="清空搜索">×</button>
+      </div>
+      <div class="tree-head">
+        <span>层级导航</span>
+        <span class="tree-head-actions">
+          <span id="tree-count" class="muted"></span>
+          <button type="button" id="add-map" class="tree-collapse" title="新增大地图" aria-label="新增大地图">+大地图</button>
+          <button type="button" id="collapse-all" class="tree-collapse" title="收起所有已展开的层级">收起全部</button>
+        </span>
+      </div>
+      <div class="sidebar-scroll">
+        <nav id="tree" class="tree" aria-label="地图层级导航"></nav>
+        <div class="sidebar-foot">数据取自灰机 wiki。编辑、删除、层级与「博物志挂载关系」都只保存在当前浏览器；换浏览器或清缓存会丢失，需要永久写进 data.js 时叫助手固化。</div>
+      </div>
+    </aside>
+
+    <section class="content" id="content">
+      <div id="breadcrumb" class="breadcrumb"></div>
+      <div id="view"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-mask" data-close="1"></div>
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-fields"></div>
+      <div class="modal-actions">
+        <button class="plain-btn" id="modal-cancel">取消</button>
+        <button class="primary-btn" id="modal-ok">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js?v=20261207b"></script>
+  <script src="app.js?v=20261207b"></script>
+</body>
+</html>
